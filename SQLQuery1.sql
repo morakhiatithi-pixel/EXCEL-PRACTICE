@@ -1,0 +1,42 @@
+CREATE DATABASE ECOMMERCE;
+
+USE ECOMMERCE;
+-- -------------------
+
+SELECT 1;
+
+SELECT 1 AS number;
+
+SELECT 'a';
+
+SELECT 'A' AS TEXT;
+
+SELECT 'A' AS [text];
+
+-- -------------------
+
+CREATE TABLE PRODUCT(
+ID INT PRIMARY KEY,
+PRODUCT VARCHAR(100),
+CATEGORY VARCHAR(50),
+[ORDER DATE] DATE,
+SALES DECIMAL(10,2)
+);
+
+INSERT INTO PRODUCT (ID,PRODUCT,CATEGORY, [ORDER DATE], SALES)
+VALUES
+(1, 'Laptop' , 'Electronics' , '2026-01-05' , 55000.0),
+(2, 'Mobile Phone' , 'Electronics' , '2026-01-16' , 25000.0),
+(3, 'Office Chair' , 'Furniture' , '2026-01-17' , 7500.0),
+(4, 'Desk' , 'Furniture' , '2026-01-18' , 12000.0),
+(5, 'Headphones' , 'Accessories' , '2026-01-19' , 2500.0);
+
+-- -------------------
+SELECT * FROM orders;
+SELECT * FROM PRODUCT;
+
+SELECT ID, SALES FROM PRODUCT;
+
+SELECT * FROM PRODUCT WHERE CATEGORY='ELECTRONICS';
+
+SELECT TOP 3 ID, PRODUCT,SALES AS REVENUE FROM PRODUCT WHERE SALES>5000 ORDER BY SALES DESC;
